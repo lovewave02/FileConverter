@@ -53,7 +53,7 @@ export function FormatPicker({ selected, onSelect }: FormatPickerProps) {
     }
 
     refresh();
-    const interval = window.setInterval(refresh, 5000);
+    const interval = window.setInterval(refresh, 60000);
     return () => {
       cancelled = true;
       window.clearInterval(interval);
@@ -77,7 +77,7 @@ export function FormatPicker({ selected, onSelect }: FormatPickerProps) {
   }, [analytics, rankedConversions]);
 
   return (
-    <div className="flex flex-wrap justify-center gap-2">
+    <div className="mx-auto grid w-full max-w-6xl grid-cols-2 gap-3 pt-3 sm:grid-cols-[repeat(auto-fit,minmax(10.5rem,1fr))]">
       {rankedConversions.map((conversion) => {
         const active = selected?.slug === conversion.slug;
         const hot = hotSlugs.has(conversion.slug);
@@ -111,7 +111,7 @@ export function FormatPicker({ selected, onSelect }: FormatPickerProps) {
             key={conversion.slug}
             type="button"
             onClick={() => onSelect(conversion)}
-            className={`inline-flex min-h-10 items-center gap-1.5 rounded-md border px-3 py-2 text-sm font-medium transition ${
+            className={`inline-flex min-h-12 w-full items-center justify-center gap-1.5 rounded-md border px-3 py-2 text-center text-sm font-medium transition ${
               active
                 ? "border-accent bg-accent text-white"
                 : "border-border bg-surface text-zinc-300 hover:border-accent hover:text-white"

@@ -1,6 +1,6 @@
 "use client";
 
-import { ChangeEvent, DragEvent, MouseEvent, PointerEvent, useCallback, useMemo, useRef, useState } from "react";
+import { ChangeEvent, DragEvent, MouseEvent, useCallback, useMemo, useRef, useState } from "react";
 import { FileStack, FileUp, Lock, PackageOpen, ShieldCheck, Sparkles, Trash2 } from "lucide-react";
 import { ConversionProgress } from "@/components/ConversionProgress";
 import { DownloadCard } from "@/components/DownloadCard";
@@ -52,13 +52,6 @@ function brandedResultName(filename: string | undefined) {
 type DropZoneProps = {
   conversion?: Conversion;
 };
-
-function debugDropZone(event: string, details: Record<string, unknown> = {}) {
-  console.info(`[DropZone] ${event}`, {
-    at: new Date().toISOString(),
-    ...details
-  });
-}
 
 export function DropZone({ conversion }: DropZoneProps) {
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -132,66 +125,30 @@ export function DropZone({ conversion }: DropZoneProps) {
     setFileStatuses([]);
   }, [outputMode, selectedConversion, validateSelectedFiles]);
 
-  function openFilePicker(source: string) {
-    const input = fileInputRef.current;
-    debugDropZone("openFilePicker", {
-      source,
-      hasInput: Boolean(input),
-      inputType: input?.type,
-      inputMultiple: input?.multiple,
-      inputDisabled: input?.disabled,
-      inputConnected: input?.isConnected
-    });
-    input?.click();
+  function openFilePicker() {
+    fileInputRef.current?.click();
   }
 
   function selectFilesFromInput(event: ChangeEvent<HTMLInputElement>) {
     const selectedFiles = Array.from(event.target.files ?? []);
-    debugDropZone("inputChange", {
-      count: selectedFiles.length,
-      names: selectedFiles.map((file) => file.name)
-    });
     onDrop(selectedFiles);
     event.target.value = "";
   }
 
-  function logPointerDown(event: PointerEvent<HTMLDivElement>) {
-    const target = event.target instanceof Element ? event.target : null;
-    debugDropZone("pointerDown", {
-      button: event.button,
-      pointerType: event.pointerType,
-      targetTag: target?.tagName,
-      targetText: target?.textContent?.slice(0, 80)
-    });
-  }
-
-  function logInputClick(event: MouseEvent<HTMLInputElement>) {
+  function handleInputClick(event: MouseEvent<HTMLInputElement>) {
     event.stopPropagation();
-    debugDropZone("inputClick", {
-      defaultPrevented: event.defaultPrevented,
-      inputConnected: event.currentTarget.isConnected,
-      inputMultiple: event.currentTarget.multiple
-    });
   }
 
   function openPickerFromButton(event: MouseEvent<HTMLButtonElement>) {
     event.stopPropagation();
-    debugDropZone("chooseButtonClick", {
-      defaultPrevented: event.defaultPrevented,
-      inputConnected: fileInputRef.current?.isConnected
-    });
-    openFilePicker("choose-button");
+    openFilePicker();
   }
 
   function openPickerFromDropzone(event: MouseEvent<HTMLDivElement>) {
     if (event.defaultPrevented) {
       return;
     }
-    debugDropZone("dropzoneClick", {
-      defaultPrevented: event.defaultPrevented,
-      inputConnected: fileInputRef.current?.isConnected
-    });
-    openFilePicker("dropzone-click");
+    openFilePicker();
   }
 
   function handleDragEnter(event: DragEvent<HTMLDivElement>) {
@@ -221,10 +178,6 @@ export function DropZone({ conversion }: DropZoneProps) {
     event.stopPropagation();
     setIsDragActive(false);
     const droppedFiles = Array.from(event.dataTransfer.files);
-    debugDropZone("drop", {
-      count: droppedFiles.length,
-      names: droppedFiles.map((file) => file.name)
-    });
     onDrop(droppedFiles);
   }
 
@@ -364,7 +317,6 @@ export function DropZone({ conversion }: DropZoneProps) {
       {showSetupControls ? (
       <div
         data-testid="all-files-convertor-dropzone"
-        onPointerDownCapture={logPointerDown}
         onClick={openPickerFromDropzone}
         onDragEnter={handleDragEnter}
         onDragOver={handleDragOver}
@@ -373,8 +325,7 @@ export function DropZone({ conversion }: DropZoneProps) {
         onKeyDown={(event) => {
           if (event.key === "Enter" || event.key === " ") {
             event.preventDefault();
-            debugDropZone("keyboardOpen", { key: event.key });
-            openFilePicker("keyboard");
+            openFilePicker();
           }
         }}
         role="button"
@@ -390,7 +341,7 @@ export function DropZone({ conversion }: DropZoneProps) {
           aria-label="Choose files to convert"
           className="sr-only"
           multiple
-          onClick={logInputClick}
+          onClick={handleInputClick}
           onChange={selectFilesFromInput}
           type="file"
         />
