@@ -82,7 +82,7 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-semibold text-white">Your choices</h2>
           <p>
             Do not upload files that you do not want processed by the service. If you need help with privacy questions,
-            deletion concerns, or a report about the service, contact Ayroum at{" "}
+            deletion concerns, or a report about the service, contact Ayruom at{" "}
             <a href="mailto:Ayruom.Dev@gmail.com" className="text-accent2 hover:text-white">
               Ayruom.Dev@gmail.com
             </a>

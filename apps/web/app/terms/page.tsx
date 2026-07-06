@@ -67,7 +67,7 @@ export default function TermsPage() {
         <section className="space-y-3">
           <h2 className="text-xl font-semibold text-white">Contact</h2>
           <p>
-            For questions about these terms or the service, contact Ayroum at{" "}
+            For questions about these terms or the service, contact Ayruom at{" "}
             <a href="mailto:Ayruom.Dev@gmail.com" className="text-accent2 hover:text-white">
               Ayruom.Dev@gmail.com
             </a>

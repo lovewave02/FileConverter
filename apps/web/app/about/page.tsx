@@ -15,7 +15,7 @@ export default function AboutPage() {
         <section className="space-y-3">
           <h2 className="text-xl font-semibold text-white">Who is behind it</h2>
           <p>
-            All Files Convertor is developed by Ayroum under the All Files Convertor company name. The project focuses on
+            All Files Convertor is developed by Ayruom under the All Files Convertor company name. The project focuses on
             practical conversion tools that are easy to access, reliable under real usage, and clear about how files are
             handled.
           </p>
@@ -34,7 +34,7 @@ export default function AboutPage() {
           <h2 className="text-xl font-semibold text-white">Contact</h2>
           <p>
             For support, feedback, partnership questions, privacy concerns, or anything related to All Files Convertor,
-            contact Ayroum at{" "}
+            contact Ayruom at{" "}
             <a href="mailto:Ayruom.Dev@gmail.com" className="text-accent2 hover:text-white">
               Ayruom.Dev@gmail.com
             </a>

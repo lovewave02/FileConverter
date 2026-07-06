@@ -9,7 +9,7 @@ export function Footer() {
         <div>
           <p className="font-semibold text-white">All Files Convertor</p>
           <p className="mt-3 max-w-md leading-6">
-            Professional file conversion built by Ayroum with privacy, practical limits, and temporary processing at the
+            Professional file conversion built by Ayruom with privacy, practical limits, and temporary processing at the
             center of the product.
           </p>
         </div>
